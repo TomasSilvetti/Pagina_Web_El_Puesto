@@ -1,0 +1,169 @@
+erDiagram
+    %% Entidades principales de productos
+    ARTICULOS {
+        int Codigo PK
+        string EAN
+        string Descripcion
+        decimal PrecioVenta
+        string Tipo
+        int Departamento FK
+        int Familia FK
+        int Subfamilia FK
+        int Marca FK
+        int Proveedor FK
+        decimal UxB
+        decimal Peso
+        int PresentacionCantidad
+        string PresentacionUnidad
+        decimal DescuentoXCaja
+        int HabilCajas
+        datetime FechaAlta
+    }
+
+    %% Tablas de clasificación
+    DEPARTAMENTOS {
+        int Codigo PK
+        string Descripcion
+    }
+
+    FAMILIAS {
+        int Codigo PK
+        string Descripcion
+    }
+
+    SUBFAMILIAS {
+        int Codigo PK
+        string Descripcion
+    }
+
+    MARCAS {
+        int Codigo PK
+        string Descripcion
+    }
+
+    PROVEEDORES {
+        int Codigo PK
+        string Descripcion
+    }
+
+    %% Stock por sucursal
+    STOCK {
+        int Codigo FK
+        int Sucursal
+        decimal Stock
+        datetime UltimaActualizacion
+    }
+
+    %% Precios específicos por sucursal
+    PRECIOSSUCURSALES {
+        int ArticuloCodigo FK
+        int Sucursal
+        decimal Venta
+        datetime FechaModificacion
+    }
+
+    %% Sistema de ofertas
+    OFERTAS {
+        int Id PK
+        int ArticuloCodigo FK
+        decimal PrecioOferta
+        date Desde
+        date Hasta
+        int Sucursal
+        string Descripcion
+    }
+
+    %% Datos adicionales web
+    ARTICULOSDATOSADICIONALES {
+        int Id PK
+        int Articulo FK
+        string Campo
+        string Dato
+        datetime FechaSincro
+    }
+
+    %% Novedades para sincronización
+    NOVEDADES {
+        int Id PK
+        int Articulo FK
+        datetime Fecha
+        int Sucursal
+        string TipoMovimiento
+    }
+
+    %% Sucursales
+    SUCURSALES {
+        int Codigo PK
+        string Descripcion
+        string Direccion
+        boolean TieneWeb
+    }
+
+    %% Clientes (para pedidos web)
+    CLIENTES {
+        int Codigo PK
+        string Nombre
+        string Email
+        string Telefono
+        string Direccion
+        string CUIT
+        string CondicionIVA
+    }
+
+    %% Pedidos web
+    PEDIDOS {
+        int Numero PK
+        int Cliente FK
+        datetime Fecha
+        decimal Total
+        string Estado
+        int Sucursal FK
+        string MetodoPago
+        string Observaciones
+    }
+
+    %% Detalle de pedidos
+    PEDIDOSDETALLE {
+        int Id PK
+        int Pedido FK
+        int Articulo FK
+        decimal Cantidad
+        decimal PrecioUnitario
+        decimal Subtotal
+        decimal Descuento
+    }
+
+    %% Promociones aplicadas
+    PROMOCIONESAPLICADAS {
+        int Id PK
+        int Pedido FK
+        string TipoPromocion
+        decimal ImporteDescuento
+        string Descripcion
+    }
+
+    %% Relaciones principales
+    ARTICULOS ||--o{ STOCK : "tiene stock en"
+    ARTICULOS ||--o{ PRECIOSSUCURSALES : "tiene precios en"
+    ARTICULOS ||--o{ OFERTAS : "puede tener ofertas"
+    ARTICULOS ||--o{ ARTICULOSDATOSADICIONALES : "tiene datos adicionales"
+    ARTICULOS ||--o{ NOVEDADES : "genera novedades"
+    ARTICULOS ||--o{ PEDIDOSDETALLE : "se vende en"
+
+    %% Relaciones de clasificación
+    DEPARTAMENTOS ||--o{ ARTICULOS : "clasifica"
+    FAMILIAS ||--o{ ARTICULOS : "clasifica"
+    SUBFAMILIAS ||--o{ ARTICULOS : "clasifica"
+    MARCAS ||--o{ ARTICULOS : "identifica"
+    PROVEEDORES ||--o{ ARTICULOS : "suministra"
+
+    %% Relaciones de sucursales
+    SUCURSALES ||--o{ STOCK : "mantiene stock"
+    SUCURSALES ||--o{ PRECIOSSUCURSALES : "define precios"
+    SUCURSALES ||--o{ OFERTAS : "tiene ofertas"
+    SUCURSALES ||--o{ PEDIDOS : "recibe pedidos"
+
+    %% Relaciones de pedidos
+    CLIENTES ||--o{ PEDIDOS : "realiza"
+    PEDIDOS ||--o{ PEDIDOSDETALLE : "contiene"
+    PEDIDOS ||--o{ PROMOCIONESAPLICADAS : "aplica"

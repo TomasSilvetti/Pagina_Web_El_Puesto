@@ -1,0 +1,6 @@
+📊 MÉTRICAS AVANZADAS (FUTURO):
+Ventas por sucursal (dashboard multi-sucursal)
+Comparación de performance entre sucursales
+Productos con más abandono de carrito
+Horarios de mayor tráfico
+Análisis de rentabilidad por producto

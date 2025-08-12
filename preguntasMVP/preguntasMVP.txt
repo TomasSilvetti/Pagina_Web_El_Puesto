@@ -1,0 +1,35 @@
+
+## ❓ **PREGUNTAS CLAVE ANTES DE EMPEZAR**
+
+### **1. ACCESO A DATOS REALES**
+- **¿Puedes obtener 20-30 productos reales** con códigos, precios, stock?
+Si, tenemos acceso a la BD del supermercado y podemos llenar la BD de la web con prodcutos reales
+- **¿Tienes las credenciales** de la BD del ERP para testing?
+como es eso, te refieres a una BD separada que sea de testing? no estoy enterado de eso
+- **¿Hay imágenes disponibles** de esos productos?
+si, hay productos con imagenes, podemos sacar 30 - 40 productos para hacer la prueba
+
+### **2. TIMELINE Y RECURSOS**
+- **¿Cuánto tiempo tenemos** para el MVP? (¿4-6 semanas?)
+con 4 semanas creo que si podriamos hacer la web
+- **¿Cada cuánto pueden ver avances?** (demos semanales?)
+no no haremos avances, directamente haremos la presentacion final
+- **¿Hay fecha límite** para presentar a los socios?
+No hay fecha limite, pero deberiamos hacerlo lo mas rapido posible
+
+### **3. CRITERIOS DE ÉXITO**
+- **¿Qué les importa más a los socios?** (velocidad, ventas, costos)
+Le interesa que cumpla con lo indispensable para que funcione la web y que sea sincronizable con la BD del ERP, y para impresionarlos podriamos implementar un panel de metricas y aqui tambien quiero preguntarte si podemos hacer el panel de metricas para esta sucursal pero plantear que tambien se pueda hacer un panel de metricas que se conecte a cada BD de cada sucursal y que sea todo accesible desde la web, y hasta en un futuro poder combinar los datos de todas las sucursales para comparaciones, etc.
+- **¿Cuál es el principal problema** de la web actual?
+es muy poco amigable con el usuario, tiene problemas de filtrado al buscar por nombres, varios productos no tienen imagenes y no tiene metricas en absoluto. Seria un plus increible agregar las metricas
+- **¿Qué métricas les convencerían?** (% más rápido, más conversiones)
+no se, proponeme que metricas podriamos configurar, el grado de dificultad de implementarlas, si usarian graficos/tablas/etc, como se accederia a este panel.
+
+### **4. ENTORNO DE PRUEBAS**
+- **¿Podemos usar datos reales** para el MVP?
+Si, usariamos datos reales, pero estos datos reales los colocariamos manualmente en la BD de la web para mostrarla nomas, la conexion a la BD del ERP no es importante para el MVP lo dejariamos para hacerlo en un futuro si aceptan el proyecto. Pero si tengo acceso a leer la BD del ERP para extraer 30 - 40 productos para usar de ejemplo 
+- **¿Hay un entorno de testing** separado del productivo?
+no, la verdad que no se, me parece que deberiamos crearlo nosotros. Pero nose si es esencial para el MVP o si nos demoraria en tiempo al pedo, el MVP solo debe mostrar "como seria" la web, no hace falta que este completamente conectada con el ERP, etc.
+- **¿Los socios pueden probar** la web durante desarrollo?
+No, la idea es que la prueben en la demostracion final
+

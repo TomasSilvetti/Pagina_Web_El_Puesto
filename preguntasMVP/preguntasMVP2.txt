@@ -1,0 +1,117 @@
+
+
+## 🔍 **DUDAS TÉCNICAS PENDIENTES**
+
+### **1. ACCESO REMOTO A LA BD DEL ERP** 🌐
+Confirmado que tienes acceso vía SSH/remoto. Ahora necesito saber:
+
+- **¿Qué software usas para conectarte remotamente?** (TeamViewer, AnyDesk, VPN, etc.)
+yo puedo conectarme con google remote y instalar la conexion remota que nosotros queramos o nos convenga
+- **¿La computadora de la sucursal está siempre encendida** o hay horarios específicos?
+esta siempre encendida, o por lo menos estoy segurod e que funciona desde las 8am a las 10pm
+- **¿Sabes qué gestor de BD usa el ERP?** (SQL Server, MySQL, etc.)
+No estoy seguro, habria algun problema con usar postgreSQL para la BD web y que la BD del ERP use otro motor? Se que la BD del ERP es SQL, es lo unico que puedo confirmarte
+- **¿Hay algún cliente/herramienta instalada** en esa PC para conectarse a la BD? (SQL Server Management Studio, phpMyAdmin, etc.)
+No lo se, pero podemos investigar, tengo acceso remoto a la computadora de la sucursal
+
+### **2. EXTRACCIÓN DE DATOS** 📊
+Para los 40 productos de ejemplo:
+
+- **¿Prefieres que yo te guíe** para extraer los datos cuando te conectes remotamente?
+si prefiero que me guies
+- **¿O prefieres extraer tú los datos** y mandarme un archivo CSV/Excel?
+- **¿Tienes alguna preferencia** de qué tipos de productos incluir? (mix de categorías, productos populares, etc.)
+quiero usar 20 productos que se vendan por unidad, pongamos como ejemplo algunos lacteos y 20 prodcutos como las carnes y verduras que se compran por peso
+
+### **3. HOSTING Y DEMO** 🚀
+Para la presentación a los socios:
+
+- **¿La demo será presencial** en la sucursal o virtual?
+presencial desde mi computadora, y tenemos que tener en cuenta que sea responsive, estaria bueno hostearlo y permitir que los socios la puedan abrir desde su celular
+- **¿Necesitan acceder ellos a la web** durante la demo o solo mostrarles?
+no necesariamente, si nos demora mucho tiempo mejor no, es decir, si tenemos que crear un sistema para registro y login de usuarios mejor no, o si podemos hacer uno muy sencillo con un usuario ejemplo cliente y otro administrador (que tenga acceso al panel de metricas) es suficiente
+- **¿Hay alguna fecha aproximada** en mente para la presentación?
+lo antes posible, intentemos no desviarnos en cosas que puedan retrasar el MVP, pongamos lo justo y necesario
+
+### **4. MÉTRICAS - CONFIRMACIÓN** 📈
+Sobre el panel de métricas que propuse:
+
+**Métricas Básicas:**
+- ✅ Productos más visitados (top 10)
+- ✅ Búsquedas más frecuentes  
+- ✅ Productos agregados al carrito vs comprados
+- ✅ Tiempo promedio en la web
+- ✅ Dispositivos usados (mobile vs desktop)
+
+**¿Te parecen bien estas métricas o quieres agregar/quitar alguna?**
+El panel de metricas esta perfecto, podemos agregarles graficas relevantes a lso datos que los requieran?
+### **5. FUNCIONALIDADES DEL MVP - CONFIRMACIÓN FINAL** ✨
+
+Basándome en todo lo que hablamos, el MVP tendrá:
+
+#### **PÁGINAS PRINCIPALES:**
+- 🏠 **Home** - Productos destacados + búsqueda <comentario: agregaria un boton hamburguesa que despliegue un sidebar para entrar a categorias de produtos, usuario, etc>
+- 📋 **Catálogo** - Lista de productos con filtros
+- 🛒 **Producto individual** - Detalle con selector unidad/peso 
+- 🛍️ **Carrito** - Resumen de compra
+- 📝 **Checkout** - Formulario de datos (sin pago real)
+- 📊 **Panel Admin** - Métricas (protegido con password) <comentario mio: agregaria tambien una seccion disponible para el usuario administrador que muestre los pedidos pendientes>
+
+#### **CARACTERÍSTICAS TÉCNICAS:**
+- ⚡ **Súper rápida** (optimizada para impresionar)
+- 📱 **100% responsive** (mobile-first)
+- 🔍 **Búsqueda instantánea** 
+- 📈 **Tracking de métricas** en tiempo real
+- 🎨 **Diseño moderno** y profesional
+
+---
+
+## 🎯 **ESTRUCTURA TÉCNICA PROPUESTA**
+
+### **TECNOLOGÍAS CONFIRMADAS:**
+- **Backend:** FastAPI (Python) - Tu preferencia ✅
+- **Frontend:** React + Vite - Tu experiencia ✅
+- **BD Web:** PostgreSQL - Optimizada para web ✅
+- **Hosting:** Railway (backend) + Vercel (frontend) - Económico ✅ <pregunta mia: cual seria el costo aproximado de este? podrimaos hacer el MVP con un servicio gratuito? vercel es similar a netlify? tengo experiencia con netlify pero si vercel es mejor no tengo problema en aprender> 
+
+### **ARQUITECTURA MVP:**
+```
+[Socios] → [Web Demo] → [API FastAPI] → [BD PostgreSQL con 40 productos]
+                ↓
+         [Panel de Métricas]
+```
+
+Para el futuro:
+```
+[Web Final] → [API] → [BD Web] ← [Sincronizador] ← [BD ERP vía SSH]
+```
+
+---
+
+## ❓ **PREGUNTAS FINALES ANTES DE EMPEZAR**
+
+### **PREGUNTA 1: PRIORIDADES**
+¿Qué es MÁS importante para impresionar a los socios?
+- A) **Velocidad y UX** (web súper rápida y fácil de usar) <esta es importante>
+- B) **Funcionalidades** (muchas features aunque sea más lenta) <no creo que enlentesca las features de metricas y etc verdad?>
+- C) **Métricas y datos** (dashboard impresionante con analytics)
+<esto si es importante tambien>
+
+### **PREGUNTA 2: DISEÑO**
+¿Tienes alguna referencia de diseño o colores del supermercado?
+<si, pero cuando desarrollemos te proporcionare los codigos de colores cuando sea necesario>
+- Logo, colores corporativos, fotos del local, etc.
+
+### **PREGUNTA 3: PRODUCTOS DE EJEMPLO**
+Para los 40 productos, ¿prefieres:
+- **Mix representativo** (lácteos, bebidas, carnes, verduras, etc.)
+- **Solo los más vendidos** del supermercado
+- **Algunos complejos** (por peso) y **otros simples** (por unidad)
+asi esta bien, usa 20 productos que se vendan por unidad (10 lacteos, 10 productos de arcor) y 20 prodcutos pesables (10 carnes y 10 verduras/frutas)
+### **PREGUNTA 4: TIMELINE ESPECÍFICO**
+¿Prefieres que hagamos:
+- **Sprint de 2 semanas** → MVP básico pero funcional
+- **Sprint de 4 semanas** → MVP completo con métricas y pulido
+- **Desarrollo gradual** → Cada semana agregamos features
+ <me parece perfecto hacer los sprints de dos semanas como planteas> 
+---

@@ -1,0 +1,8 @@
+🔍 PREGUNTAS FINALES ESPECÍFICAS
+1. ACCESO A BD DEL ERP 🗄️
+¿Tienes el string de conexión a la BD del ERP? (servidor, usuario, password, BD)
+si tengo acceso al string, pero tengo la IP privada del servidor, es decir, puedo conectarme desde la computadora del super, para conectarla a mi ordenador de forma remota deberia hacer un tunel ssh reverso o algo por el estilo para abrirla desde mi ordenador
+¿Es SQL Server como pensamos o otro motor?
+Si, si quieres podemos revisar el archivo config de la app local del sistema ERP donde esta info y te muestro para corroborarlo
+¿Puedes hacer una consulta SELECT básica para extraer productos?
+si, pero prefiero no tocar la BD del ERP para no correr riesgos, podemos sacar los datos de productos desde el servidorWEB de la pagina actual que esta en wordpress

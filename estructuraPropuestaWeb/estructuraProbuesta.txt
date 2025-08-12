@@ -1,0 +1,18 @@
+📁 supermercado-web/
+├── 📁 backend/                 # FastAPI + Python
+│   ├── 📁 app/
+│   │   ├── models/            # Modelos de BD
+│   │   ├── routers/           # Endpoints API
+│   │   ├── services/          # Lógica de negocio
+│   │   └── database/          # Conexión BD
+│   └── requirements.txt
+├── 📁 frontend/               # React + Vite
+│   ├── 📁 src/
+│   │   ├── components/        # Componentes reutilizables
+│   │   ├── pages/            # Páginas principales
+│   │   ├── services/         # Llamadas a API
+│   │   └── utils/            # Utilidades
+│   └── package.json
+└── 📁 data/                   # Scripts para poblar BD
+    ├── productos_ejemplo.sql  # 40 productos reales
+    └── imagenes/             # Fotos de productos

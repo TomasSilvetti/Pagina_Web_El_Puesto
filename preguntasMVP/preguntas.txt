@@ -1,0 +1,82 @@
+
+
+## 🎯 **PLAN DE DESARROLLO - PASO A PASO**
+
+### **FASE 1: ARQUITECTURA Y DECISIONES FUNDAMENTALES**
+1. **Decisiones de Stack Tecnológico**
+2. **Arquitectura de la Aplicación**
+3. **Estrategia de Base de Datos**
+4. **Plan de Migración/Integración**
+
+### **FASE 2: BACKEND/API**
+5. **Diseño de la API REST**
+6. **Sistema de Autenticación**
+7. **Gestión de Productos y Catálogo**
+8. **Sistema de Pedidos**
+
+### **FASE 3: FRONTEND**
+9. **Diseño de Interfaz**
+10. **Catálogo de Productos**
+11. **Carrito de Compras**
+12. **Proceso de Checkout**
+
+### **FASE 4: INTEGRACIÓN Y DEPLOY**
+13. **Sincronización con ERP**
+14. **Testing y Optimización**
+15. **Deployment**
+
+---
+
+## ❓ **PREGUNTAS CRÍTICAS QUE NECESITO SABER**
+
+### **1. ESTRATEGIA DE BASE DE DATOS** 🗄️
+- **¿Vas a usar la misma base de datos del ERP o crear una separada?
+<pregunta: es conveniente que la nueva web que yo cree tenga una BD separada a la del ERP y que esta BD se sincronice por ejemplo 3 veces por dia con la del ERP>
+**
+- Si usas la misma: ¿Tienes permisos para crear nuevas tablas?
+No, no deberia tocar nada del ERP si esto tiene peligro de modificar el sistema, ya que este esta en funcionamiento todos los dias y modificar algo y que pueda tirarlo abajo no es un riesgo que quiero tomar
+- Si creas una separada: ¿Cómo sincronizarás los datos?
+Eso no lo se te preguntaria opciones para hacerlo, segun lo que hable con mi hermano (que lleva trabajando en el supermercado hace ya tiempo) actualmente se sincroniza la BD al comienzo de cada dia, y seria bueno implementar en vez de solo una sincronizacion por dia, que se sincronice 3 o 4 veces a lo largo del dia.
+
+### **2. STACK TECNOLÓGICO** 💻
+- **¿Tienes alguna preferencia de tecnología?** (React, Vue, Angular para frontend)
+tengo experiencia con React, seria lo ideal usar ese lenguaje, pero si necesitaria avanzar lento en el desarrollo front por que tengo menos experiencia en react que en backend, pero si entiendo muy bien
+- **¿Backend?** (Node.js, .NET, Python, PHP)
+Si, para el backend quiero usar python ya que tengo experiencia con ese lenguaje y creo que el lenguaje mas robusto para armar el backend seria FAST API verdad?
+- **¿Base de datos?** (SQL Server que ya tienes, MySQL, PostgreSQL)
+Creo, no estoy seguro, que deberiamos usar SQL server (que creo que este es la BD que usa el supermercado) habria algun problema con eso? crees que es la mejor opcion?
+
+### **3. HOSTING Y INFRAESTRUCTURA** 🌐
+- **¿Dónde planeas hospedar la aplicación?**
+planeo hospedarla en un servidor web, no tengo mucha experiencia en el deployment continuo necesitaria repasar ese tema y ver las opciones antes de elegir
+- **¿Tienes servidor propio o usarás servicios en la nube?**
+usariamos servidores en la nube para no sobrecargar el servidor propio
+- **¿Qué presupuesto tienes para hosting?**
+Lo ideal es reducir lo mas posible el costo de hosteo mientras este no signifique obtener un servicio mediocre, es decir, lo ideal es buscar un servidor barato y que tenga las herramientas que necesitamos
+
+### **4. FUNCIONALIDADES CLAVE** 🛒
+- **¿Necesitas todas las funciones de WooCommerce o un subset?**
+No, la nueva web no sera con wordpress ni woocomerce ni nada. Sera una web que desarrollaremos desde cero contigo y que se seincronizara directamente con la BD del sistema ERP del supermercado
+- **¿Manejarás pagos online?** (MercadoPago, tarjetas, etc.)
+si, podriamos implementarlos en un futuro, pero actualmente el cadete que lleva la mercancia al cliente que hizo la compra de forma online, se le proporciona un posnet para pagar cuando la compra le llega al domicilio
+- **¿Sistema de usuarios/cuentas?**
+Si tambien implementaremos un sistema de usuarios y cuentas para luego tambien tener una tabla de clientes en la BD para hacer estrategias de marketing, quiza implementar algoritmos que mejoren la experiencia de compra, etc.
+- **¿Gestión de envíos/delivery?**
+Esto actualmente es bastante precario estoy abierto a escuchar como te parece que seria lo optimo para manejar los pedidos, las colas de pedidos, los datos necesarios para hacer los pedidos, la sincronizacion con el stock para sincronizar con la BD de la sucursal, etc.
+
+### **5. INTEGRACIÓN CON ERP** 🔄
+- **¿El ERP actual tiene APIs disponibles?**
+no lo se, podrias guiarme en una investigacion y averiguarlo. pero estoy casi seguro de que deberiamos crear nosotros la conexion con la BD del ERP crear una API o algo asi, la verdad que no se como deberiamos hacer eso, tendras que guiarme con mas preguntas. Actualmente se que hay una BD local en la sucursal a la que tengo acceso solo de forma privada desde la computadora de la sucursal a la cual puedo conectarme con google remote
+- **¿Con qué frecuencia necesitas sincronizar?** (tiempo real, cada minuto, etc.)
+como dije anteriormente aproximadamente 4 veces al dia estaria bien
+- **¿Qué datos son críticos sincronizar?** (stock, precios, productos nuevos)
+Todo la verdad, stock de productos, si entran nuevos productos que estos tambien se agreguen, precios, imagenes, etc.
+
+### **6. EXPERIENCIA Y CONOCIMIENTOS** 👨‍💻
+- **¿Cuál es tu nivel de experiencia en desarrollo web?**
+tengo una buena experiencia, ya cree varias web, tambien tengo experiencia en configuraciones de webs junto con IA para algunos proceso y planeo implementar la IA para mejorar la experiencia de usuario lo mas que s epueda
+- **¿Tienes experiencia con alguna tecnología específica?**
+las que mencione mas arriba, y tambien entiendo docker, BD, servidores, conexiones de redes, entre otras cosas
+
+---
+
